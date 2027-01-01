@@ -5,7 +5,7 @@ IF $FIRSTTIMEBOOTWB EQ "TRUE"
    c:ce >NIL: S:OneTimeRunWB 
    IF WARN 
       ECHO "Running One Time Scripts" 
-      ECHO >T:RunTimeScript "FAILAT 21" 
+      ECHO >T:RunTimeScriptWB "FAILAT 21" 
       IF $System EQ "UAE" 
          LIST >>T:RunTimeScriptWB S:OneTimeRunWB PAT=~(#?.info|#?_pistorm) LFORMAT="ECHO *"Running Script: %n*"*nEcho *"*"*nExecute *"%p%n*"*nDelete *"%p%n*"*n" ALL FILES
       ELSE
