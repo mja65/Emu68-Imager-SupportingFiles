@@ -7,6 +7,12 @@ param(
 
 $ScriptDir = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Definition }
 
+# $ScriptDir = "C:\Users\Matt\OneDrive\Documents\Github\Emu68-Imager-SupportingFiles"
+# $InputFileSpreadsheetURL = "https://docs.google.com/spreadsheets/d/1GeggL_zOH4MpJs-Kx0ywXR6RyOwLbp7Wb0_9qcTYftw/"
+# $gid = 833777060
+# $CurrentEmu68ImagerVersion = '2.3'
+# $GitHubToken = ""
+
 $PathtoGoogleDrivetouse = "$($InputFileSpreadsheetURL.TrimEnd('/'))/export?format=tsv&gid=$gid"
 
 try {
@@ -23,7 +29,6 @@ if ([string]::IsNullOrWhiteSpace($RawTsv) -or $RawTsv.TrimStart() -match '^(<!DO
     exit 1
 }
 
-# $CurrentEmu68ImagerVersion = '2.3'
 $CurrentEmu68ImagerVersionSemantic = [version]$CurrentEmu68ImagerVersion
 
 $Repositories = $RawTsv | ConvertFrom-Csv -Delimiter ';' | Where-Object {
@@ -102,7 +107,16 @@ $releaseData = foreach ($Line in $Repositories) {
 }
 
 $RepositoryLookup = $Repositories | Group-Object -Property "SourceLocation" -AsHashTable
-       
+
+# Check for Date issue
+
+# foreach ($Line in $releaseData) {
+#    $Lookup = $RepositoryLookup[$line.SourceLocation]
+#    if ($Lookup.GithubMinimumPublishedDate){
+#        "$($Lookup.SourceLocation) $($Lookup.GithubMinimumPublishedDate)"
+#    }
+# }
+
 $ReleaseDataRevised = foreach ($Line in $releaseData) {
     if ($Line.Release_Draft -eq $true) { continue }
     $Lookup = $RepositoryLookup[$line.SourceLocation]
